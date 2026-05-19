@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>TDM Portal — Insurance QA Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --brand:#0B3D91;--brand2:#1A5DC8;--brand3:#2563EB;--brand-pale:#E8F0FD;--brand-pale2:#D1E2FA;
+  --accent:#E85D26;--accent2:#FF7A45;--accent-pale:#FEF0EB;
+  --success:#166534;--success-bg:#DCFCE7;--success-mid:#16A34A;
+  --warn:#92400E;--warn-bg:#FEF3C7;--warn-mid:#D97706;
+  --danger:#991B1B;--danger-bg:#FEE2E2;--danger-mid:#DC2626;
+  --info:#1E40AF;--info-bg:#DBEAFE;--info-mid:#2563EB;
+  --purple:#5B21B6;--purple-bg:#EDE9FE;
+  --neutral:#F1F5FB;--neutral2:#E4EAF4;--border:#CBD5E1;--border2:#E2E8F0;
+  --text:#0F172A;--muted:#475569;--faint:#94A3B8;--white:#fff;
+  --sh:0 1px 3px rgba(15,23,42,.08),0 1px 2px rgba(15,23,42,.05);
+  --sh2:0 4px 16px rgba(15,23,42,.10);--sh3:0 12px 40px rgba(15,23,42,.14);
+  --r:9px;--rl:14px;--rxl:20px;
+}
+body{font-family:'DM Sans',sans-serif;background:#E8EEF8;color:var(--text);font-size:14px;line-height:1.5;min-height:100vh}
+
+/* NAV */
+.nav{background:var(--brand);height:54px;display:flex;align-items:center;padding:0 20px;gap:0;position:sticky;top:0;z-index:200}
+.nav-logo{display:flex;align-items:center;gap:9px;margin-right:24px;text-decoration:none;cursor:pointer}
+.nav-mark{width:34px;height:34px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:12px;font-weight:700;color:#fff;letter-spacing:-1px}
+.nav-brand{font-size:14px;font-weight:600;color:#fff}
+.nav-brand small{display:block;font-size:9px;opacity:.55;letter-spacing:.7px;text-transform:uppercase;font-weight:400}
+.nav-tabs{display:flex;align-items:stretch;flex:1;gap:2px}
+.nav-tab{display:flex;align-items:center;gap:7px;padding:0 14px;height:54px;color:rgba(255,255,255,.65);font-size:12px;font-weight:500;cursor:pointer;border-bottom:2px solid transparent;transition:all .18s;white-space:nowrap;border:none;background:none;font-family:inherit}
+.nav-tab:hover{color:#fff;background:rgba(255,255,255,.07)}
+.nav-tab.active{color:#fff;border-bottom:2px solid var(--accent);background:rgba(255,255,255,.1)}
+.nav-tab .nt-icon{font-size:14px}
+.nav-right{display:flex;align-items:center;gap:10px;margin-left:auto}
+.nav-user{display:flex;align-items:center;gap:8px}
+.nav-avatar{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff}
+.nav-uname{font-size:12px;color:rgba(255,255,255,.85)}
+.nav-badge{background:var(--accent);padding:2px 8px;border-radius:12px;font-size:9px;font-weight:700;color:#fff;letter-spacing:.4px}
+.btn-nav{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;padding:5px 12px;border-radius:6px;font-size:11px;cursor:pointer;font-family:inherit;transition:all .18s}
+.btn-nav:hover{background:rgba(255,255,255,.22)}
+
+/* LAYOUT */
+.main{display:flex;min-height:calc(100vh - 54px)}
+.sidebar{width:200px;background:var(--white);border-right:1px solid var(--border2);padding:16px 0;flex-shrink:0;display:flex;flex-direction:column}
+.sb-section{padding:0 10px;margin-bottom:6px}
+.sb-label{font-size:9px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.6px;padding:6px 8px 4px}
+.sb-item{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:500;color:var(--muted);transition:all .15s;border:none;background:none;font-family:inherit;width:100%;text-align:left}
+.sb-item:hover{background:var(--neutral);color:var(--text)}
+.sb-item.active{background:var(--brand-pale);color:var(--brand);font-weight:600}
+.sb-item .si{font-size:14px;width:18px;text-align:center}
+.sb-item .sc{margin-left:auto;background:var(--neutral2);color:var(--faint);font-size:9px;font-weight:700;padding:1px 6px;border-radius:10px}
+.sb-item.active .sc{background:var(--brand-pale2);color:var(--brand)}
+.sb-sep{height:1px;background:var(--border2);margin:8px 10px}
+.page-content{flex:1;padding:22px;overflow-y:auto;min-height:0}
+
+/* CARDS */
+.card{background:var(--white);border-radius:var(--rl);padding:20px;margin-bottom:16px;box-shadow:var(--sh);border:1px solid var(--border2)}
+.card-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.card-hd-l{display:flex;align-items:center;gap:10px}
+.card-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.ci-blue{background:var(--brand-pale)}.ci-green{background:var(--success-bg)}.ci-orange{background:var(--accent-pale)}.ci-purple{background:var(--purple-bg)}.ci-warn{background:var(--warn-bg)}
+.card-title{font-size:14px;font-weight:600;color:var(--text)}
+.card-sub{font-size:11px;color:var(--muted)}
+
+/* METRICS */
+.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.metric-card{background:var(--white);border-radius:var(--rl);padding:16px 18px;box-shadow:var(--sh);border:1px solid var(--border2);position:relative;overflow:hidden}
+.metric-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.mc-blue::after{background:var(--brand3)}.mc-green::after{background:var(--success-mid)}.mc-orange::after{background:var(--accent)}.mc-purple::after{background:var(--purple)}.mc-warn::after{background:var(--warn-mid)}
+.metric-label{font-size:10px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px}
+.metric-val{font-size:26px;font-weight:700;font-family:'Space Mono',monospace;color:var(--text);line-height:1}
+.metric-sub{font-size:11px;color:var(--muted);margin-top:5px}
+.metric-delta{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:600;padding:2px 6px;border-radius:5px;margin-top:6px}
+.delta-up{background:var(--success-bg);color:var(--success)}
+
+/* FORMS */
+.frow{display:grid;gap:12px;margin-bottom:12px}
+.frow.c2{grid-template-columns:1fr 1fr}.frow.c3{grid-template-columns:1fr 1fr 1fr}.frow.c1{grid-template-columns:1fr}.frow.c4{grid-template-columns:1fr 1fr 1fr 1fr}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
+.req{color:var(--accent);margin-left:2px}
+.field input,.field select,.field textarea{background:var(--neutral);border:1.5px solid transparent;border-radius:var(--r);padding:8px 11px;font-size:13px;font-family:inherit;color:var(--text);outline:none;transition:all .2s;width:100%}
+.field input:focus,.field select:focus{background:var(--white);border-color:var(--brand);box-shadow:0 0 0 3px rgba(11,61,145,.08)}
+.field.has-error input,.field.has-error select{border-color:var(--danger-mid);background:var(--danger-bg)}
+.field.valid input,.field.valid select{border-color:var(--success-mid)}
+.err-msg{font-size:10px;color:var(--danger-mid);display:none}
+.field.has-error .err-msg{display:block}
+.hint-text{font-size:10px;color:var(--faint)}
+.field textarea{resize:vertical;min-height:68px}
+
+/* BUTTONS */
+.btn{padding:7px 16px;border-radius:var(--r);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;border:none;transition:all .15s;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:disabled{opacity:.35;cursor:not-allowed;pointer-events:none}
+.btn-ghost{background:none;border:1.5px solid var(--border);color:var(--muted)}.btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+.btn-primary{background:var(--brand);color:#fff}.btn-primary:hover{background:var(--brand2)}
+.btn-success{background:var(--success-mid);color:#fff}.btn-success:hover{background:var(--success)}
+.btn-accent{background:var(--accent);color:#fff}.btn-accent:hover{background:var(--accent2)}
+.btn-draft{background:var(--warn-bg);border:1.5px solid #FCD34D;color:var(--warn)}.btn-draft:hover{background:#FEF0C7}
+.btn-danger{background:var(--danger-bg);border:1.5px solid #FCA5A5;color:var(--danger)}.btn-danger:hover{background:#FEE2E2}
+.btn-purple{background:var(--purple-bg);border:1.5px solid #C4B5FD;color:var(--purple)}.btn-purple:hover{background:#EDE9FE}
+.btn-sm{padding:5px 11px;font-size:11px}
+
+/* TABLE */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{font-size:10px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.4px;padding:8px 12px;text-align:left;border-bottom:2px solid var(--border2);white-space:nowrap}
+td{font-size:12px;padding:10px 12px;border-bottom:1px solid var(--border2);color:var(--text);vertical-align:middle}
+tr:hover td{background:var(--neutral)}
+tr:last-child td{border-bottom:none}
+.td-mono{font-family:'Space Mono',monospace;font-size:11px;color:var(--brand);font-weight:700}
+.td-muted{color:var(--muted);font-size:11px}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.3px}
+.b-draft{background:var(--warn-bg);color:var(--warn)}.b-created{background:var(--brand-pale);color:var(--brand)}.b-issued{background:var(--success-bg);color:var(--success)}
+.b-auto{background:#EDE9FE;color:#5B21B6}.b-property{background:#FCE7F3;color:#9D174D}.b-dwelling{background:#D1FAE5;color:#065F46}.b-claims{background:#FEF3C7;color:#92400E}
+.b-dot{width:5px;height:5px;border-radius:50%;background:currentColor}
+
+/* STEPPER */
+.stepper{display:flex;background:var(--white);border-bottom:1px solid var(--border2);padding:0 20px}
+.step{display:flex;align-items:center;gap:9px;padding:13px 0;flex:1;position:relative}
+.step:not(:last-child)::after{content:'';position:absolute;left:calc(14px + 14px);right:0;top:50%;height:1px;background:var(--border2)}
+.step-c{width:26px;height:26px;border-radius:50%;background:var(--border);color:var(--faint);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;z-index:1;flex-shrink:0;transition:all .22s}
+.step-info{z-index:1}
+.step-lbl{font-size:9px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.5px}
+.step-ttl{font-size:11px;font-weight:500;color:var(--muted)}
+.step.active .step-c{background:var(--brand);color:#fff;box-shadow:0 0 0 3px var(--brand-pale)}
+.step.active .step-lbl{color:var(--brand)}.step.active .step-ttl{color:var(--text);font-weight:600}
+.step.done .step-c{background:var(--success-mid);color:#fff}
+
+/* ACTION BAR */
+.action-bar{background:var(--white);border-top:1px solid var(--border2);padding:11px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;bottom:0;z-index:150}
+.al{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.ar{display:flex;gap:9px;align-items:center}
+
+/* POLICY BANNER */
+.pol-banner{border-radius:var(--rl);border:2px solid var(--border2);padding:16px 18px;margin-bottom:16px;background:var(--white)}
+.pol-banner.draft-b{border-color:#FCD34D}.pol-banner.created-b{border-color:var(--brand2)}.pol-banner.issued-b{border-color:var(--success-mid)}
+.pol-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.pol-id{font-family:'Space Mono',monospace;font-size:15px;font-weight:700;color:var(--brand)}
+.pol-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pc{background:var(--neutral);border-radius:7px;padding:8px 11px}
+.pcl{font-size:9px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px}
+.pcv{font-size:12px;font-weight:500;color:var(--text)}
+
+/* AUTOGEN BAR */
+.autogen-bar{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#EEF4FF,#E8F0FD);border:1px dashed var(--brand2);border-radius:var(--r);padding:10px 15px;margin-bottom:15px}
+.autogen-bar span{font-size:12px;color:var(--brand);flex:1}
+
+/* RADIO / CHECK / COV */
+.radio-group{display:flex;gap:7px;flex-wrap:wrap}
+.rpill{display:flex;align-items:center;gap:6px;padding:6px 13px;background:var(--neutral);border:1.5px solid transparent;border-radius:7px;cursor:pointer;font-size:12px;font-weight:500;transition:all .18s;user-select:none}
+.rpill input{display:none}
+.rpill:has(input:checked){background:var(--brand-pale);border-color:var(--brand);color:var(--brand)}
+.rdot{width:10px;height:10px;border-radius:50%;border:2px solid var(--border);transition:all .18s;flex-shrink:0}
+.rpill:has(input:checked) .rdot{background:var(--brand);border-color:var(--brand)}
+.cov-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.ct{padding:9px;background:var(--neutral);border:2px solid transparent;border-radius:var(--r);cursor:pointer;text-align:center;transition:all .18s}
+.ct .ctn{font-size:12px;font-weight:600}.ct .ctp{font-size:10px;color:var(--faint);margin-top:2px}
+.ct.csel{background:var(--brand-pale);border-color:var(--brand)}.ct.csel .ctn{color:var(--brand)}.ct.csel .ctp{color:var(--brand2)}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.ci-row{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--neutral);border-radius:var(--r);cursor:pointer}
+.ci-row input{width:14px;height:14px;accent-color:var(--brand)}.ci-row span{font-size:12px;font-weight:500}
+
+/* ALERTS */
+.risk-alert{background:var(--warn-bg);border:1px solid #FCD34D;border-radius:var(--r);padding:9px 13px;display:flex;align-items:flex-start;gap:8px;font-size:11px;color:var(--warn);margin-top:9px}
+.issued-banner{background:var(--success-bg);border:1px solid #86EFAC;border-radius:var(--r);padding:9px 14px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--success);font-weight:500;margin-bottom:14px}
+.info-banner{background:var(--info-bg);border:1px solid #93C5FD;border-radius:var(--r);padding:9px 14px;font-size:12px;color:var(--info);margin-bottom:14px}
+
+/* AUDIT */
+.audit-wrap{background:var(--neutral);border-radius:var(--r);padding:11px 13px;max-height:120px;overflow-y:auto}
+.audit-hd{font-size:9px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
+.audit-row{display:flex;gap:8px;font-size:11px;margin-bottom:5px;align-items:flex-start}
+.at{font-family:'Space Mono',monospace;color:var(--faint);font-size:10px;white-space:nowrap}
+.am{color:var(--muted)}.au{color:var(--brand);font-weight:600}
+.ab{display:inline-block;padding:1px 5px;border-radius:3px;font-size:9px;font-weight:700;margin-left:4px}
+.ab-draft{background:var(--warn-bg);color:var(--warn)}.ab-create{background:var(--brand-pale);color:var(--brand)}
+.ab-issue{background:var(--success-bg);color:var(--success)}.ab-login{background:var(--neutral2);color:var(--muted)}
+.ab-auto{background:#EDE9FE;color:#5B21B6}.ab-bulk{background:#FEF3C7;color:#92400E}.ab-export{background:#D1FAE5;color:#065F46}
+
+/* TOAST */
+#toasts{position:fixed;top:14px;right:14px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{background:var(--white);border-radius:9px;padding:10px 15px;font-size:12px;box-shadow:var(--sh3);display:flex;align-items:center;gap:8px;min-width:230px;border-left:3px solid var(--brand);animation:tIn .25s ease;pointer-events:all}
+.toast.ts{border-color:var(--success-mid)}.toast.te{border-color:var(--danger-mid)}.toast.tw{border-color:var(--warn-mid)}.toast.tp{border-color:var(--purple)}
+@keyframes tIn{from{transform:translateX(40px);opacity:0}to{transform:translateX(0);opacity:1}}
+
+/* CHART */
+.chart-bar-row{display:flex;align-items:flex-end;gap:8px;height:120px;padding:0 4px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bar-inner{width:100%;border-radius:5px 5px 0 0;transition:height .4s ease;min-height:4px;position:relative}
+.bar-lbl{font-size:9px;color:var(--faint);white-space:nowrap}
+.bar-val{font-size:9px;font-weight:700;color:var(--muted);position:absolute;top:-14px;left:50%;transform:translateX(-50%)}
+
+/* SEARCH */
+.search-bar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.search-input{flex:1;background:var(--neutral);border:1.5px solid transparent;border-radius:var(--r);padding:7px 12px;font-size:13px;font-family:inherit;color:var(--text);outline:none}
+.search-input:focus{background:var(--white);border-color:var(--brand)}
+
+/* BULK */
+.bulk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.bulk-card{background:var(--neutral);border-radius:var(--r);padding:14px;border:2px solid transparent;cursor:pointer;transition:all .18s}
+.bulk-card.bsel{border-color:var(--brand);background:var(--brand-pale)}
+.bulk-card .bc-icon{font-size:22px;margin-bottom:7px}
+.bulk-card .bc-name{font-size:13px;font-weight:600}
+.bulk-card .bc-desc{font-size:11px;color:var(--muted);margin-top:2px}
+.progress-bar{height:6px;background:var(--neutral2);border-radius:3px;overflow:hidden;margin-top:8px}
+.progress-fill{height:100%;background:var(--brand);border-radius:3px;transition:width .3s}
+
+/* REVIEW */
+.rv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rv-item{background:var(--neutral);border-radius:7px;padding:8px 11px}
+.rv-lbl{font-size:9px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px}
+.rv-val{font-size:12px;font-weight:500;color:var(--text)}
+
+/* MISC */
+.section-hd{font-size:10px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.sep{height:1px;background:var(--border2);margin:13px 0}
+.mt{margin-top:11px}
+.no-data{text-align:center;padding:32px;color:var(--faint);font-size:13px}
+select{cursor:pointer}.fw{width:100%}
+
+/* LOGIN */
+.login-outer{min-height:calc(100vh - 54px);display:flex;align-items:center;justify-content:center;padding:28px;background:linear-gradient(135deg,#E8EEF8 0%,#D4E2F7 100%)}
+.login-card{background:var(--white);border-radius:var(--rxl);box-shadow:var(--sh3);padding:42px 38px;width:100%;max-width:400px}
+.login-logo{width:46px;height:46px;background:var(--brand);border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:16px;font-weight:700;color:#fff}
+.login-card h2{font-size:20px;font-weight:600;margin-top:11px}
+.login-card .ls{font-size:12px;color:var(--muted);margin-bottom:26px}
+</style>
+</head>
+<body>
+<div id="toasts"></div>
+<div id="app"></div>
+<script>
+/* ══════════════════════════ STATE ══════════════════════════ */
+const S={
+  view:'login',tab:'dashboard',sideTab:'overview',
+  user:null,lob:null,step:1,form:{},
+  policies:[],audit:[],
+  polId:null,polStatus:null,
+  bulkLob:'auto',bulkCount:5,bulkRunning:false,
+  searchQ:'',filterStatus:'all',filterLob:'all',
+  session:{start:Date.now()}
+};
+
+/* ══════════════════════════ DATA ══════════════════════════ */
+const LOBS=[
+  {id:'auto',name:'Auto',icon:'🚗',tagClass:'b-auto'},
+  {id:'property',name:'Property',icon:'🏠',tagClass:'b-property'},
+  {id:'dwelling',name:'Dwelling',icon:'🏡',tagClass:'b-dwelling'},
+  {id:'claims',name:'Claims',icon:'📋',tagClass:'b-claims'}
+];
+const MAKES=['Toyota','Honda','Ford','Chevrolet','BMW','Mercedes-Benz','Hyundai','Nissan','Kia','Volkswagen'];
+const MODELS={Toyota:['Camry','Corolla','RAV4','Highlander'],Honda:['Civic','Accord','CR-V','Pilot'],Ford:['F-150','Mustang','Explorer','Edge'],Chevrolet:['Silverado','Equinox','Malibu','Tahoe'],BMW:['3 Series','5 Series','X3','X5'],'Mercedes-Benz':['C-Class','E-Class','GLE','GLC'],Hyundai:['Elantra','Sonata','Tucson','Santa Fe'],Nissan:['Altima','Sentra','Rogue','Murano'],Kia:['Forte','Sportage','Sorento','Telluride'],Volkswagen:['Jetta','Passat','Tiguan','Atlas']};
+const FIRST=['James','Emily','Michael','Sarah','David','Jennifer','Robert','Linda','William','Patricia','Thomas','Jessica','Christopher','Karen','Charles','Lisa','Daniel','Mary','Matthew','Susan'];
+const LAST=['Smith','Johnson','Williams','Brown','Jones','Garcia','Miller','Davis','Wilson','Martinez','Anderson','Taylor','Thomas','Hernandez','Moore','Jackson','Lee','Perez','White','Harris'];
+const ZIP_PREFIXES=['100','900','606','770','850','331','021','191','832','972'];
+
+/* ══════════════════════════ UTILS ══════════════════════════ */
+function uid(p){return p+'-'+Date.now().toString(36).toUpperCase().slice(-4)+'-'+Math.random().toString(36).substr(2,4).toUpperCase()}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function tsNow(){return new Date().toTimeString().substr(0,8)}
+function dobOf(age){const d=new Date();d.setFullYear(d.getFullYear()-age);return d.toISOString().split('T')[0]}
+function genVIN(){const c='ABCDEFGHJKLMNPRSTUVWXYZ0123456789';return Array.from({length:17},()=>c[rand(0,c.length-1)]).join('')}
+function genLic(){return(Math.random().toString(36).substr(2,2)+rand(100000,999999)).toUpperCase()}
+function genZip(){return pick(ZIP_PREFIXES)+String(rand(10,99))}
+function gv(id){return(document.getElementById(id)||{}).value||''}
+function gc(id){return(document.getElementById(id)||{}).checked||false}
+function qv(sel){return(document.querySelector(sel)||{}).value||null}
+function cap(s){return s?s.charAt(0).toUpperCase()+s.slice(1).replace(/_/g,' '):s}
+function fmtMoney(v){return v?'$'+parseInt(v).toLocaleString():'—'}
+function fmtBool(v){return v?'✓ Yes':'✗ No'}
+
+function toast(msg,type='info'){
+  const wr=document.getElementById('toasts');
+  const d=document.createElement('div');
+  const cls={success:'ts',error:'te',warn:'tw',info:'',purple:'tp'}[type]||'';
+  const ic={success:'✓',error:'✕',warn:'⚠',info:'ℹ',purple:'★'}[type]||'ℹ';
+  d.className='toast '+cls;
+  d.innerHTML='<b>'+ic+'</b><span>'+msg+'</span>';
+  wr.appendChild(d);setTimeout(()=>d.remove(),3600);
+}
+
+function audit(msg,badge=''){
+  S.audit.unshift({time:tsNow(),msg,user:S.user||'system',badge});
+  const el=document.getElementById('audit-list');
+  if(el)refreshAudit(el);
+}
+
+function refreshAudit(el){
+  if(!el)return;
+  el.innerHTML=S.audit.slice(0,30).map(a=>`
+    <div class="audit-row">
+      <span class="at">${a.time}</span>
+      <span class="am">[<span class="au">${a.user}</span>] ${a.msg}${a.badge?`<span class="ab ab-${a.badge}">${a.badge.toUpperCase()}</span>`:''}</span>
+    </div>`).join('');
+}
+
+function auditBlock(){
+  return`<div class="audit-wrap"><div class="audit-hd">Session Audit Log</div><div id="audit-list"></div></div>`;
+}
+
+function afterRender(){
+  const el=document.getElementById('audit-list');
+  if(el)refreshAudit(el);
+}
+
+/* ══════════════════════════ AUTO-GENERATE ══════════════════════════ */
+const GEN={
+  auto(){
+    const age=rand(21,68);const exp=rand(1,Math.min(age-18,35));
+    const make=pick(MAKES);
+    return{firstName:pick(FIRST),lastName:pick(LAST),dob:dobOf(age),zip:genZip(),
+      licenseNum:genLic(),drivingExp:String(exp),
+      vehicleMake:make,vehicleModel:pick(MODELS[make]||['Sedan']),
+      modelYear:String(rand(2012,2024)),vin:genVIN(),
+      usage:'personal',mileage:String(rand(7000,28000)),coverage:pick(['basic','standard','premium']),
+      deductible:pick(['250','500','750','1000']),
+      accidents:Math.random()<.18,violations:Math.random()<.14};
+  },
+  property(){
+    const age=rand(25,72);
+    return{firstName:pick(FIRST),lastName:pick(LAST),dob:dobOf(age),zip:genZip(),
+      propertyType:pick(['single_family','condo','townhouse','multi_family']),
+      yearBuilt:String(rand(1960,2020)),sqft:String(rand(900,4800)),
+      constructionType:pick(['frame','masonry','mixed']),roofType:pick(['asphalt_shingle','metal','tile','flat']),
+      numBedrooms:String(rand(2,6)),
+      dwellingCoverage:String(rand(180000,900000)),personalPropCoverage:String(rand(30000,180000)),
+      liabilityCoverage:pick(['100000','200000','300000','500000']),
+      deductible:pick(['500','1000','2500']),coverage:pick(['basic','standard','premium']),
+      usage:pick(['owner','tenant']),
+      hasPool:Math.random()<.22,hasAlarm:Math.random()<.55,priorLosses:Math.random()<.12};
+  },
+  dwelling(){
+    const age=rand(30,75);
+    return{firstName:pick(FIRST),lastName:pick(LAST),dob:dobOf(age),zip:genZip(),
+      propertyType:pick(['single_family','duplex','apartment_building','commercial_residential']),
+      yearBuilt:String(rand(1950,2018)),sqft:String(rand(800,7000)),
+      numUnits:String(rand(1,12)),constructionType:pick(['frame','masonry','mixed']),
+      roofType:pick(['asphalt_shingle','metal','tile','flat']),
+      monthlyRent:String(rand(900,4000)),dwellingCoverage:String(rand(250000,1500000)),
+      lossOfRental:pick(['6','12','18','24']),deductible:pick(['1000','2500','5000']),
+      coverage:pick(['basic','standard','premium']),fireProtection:pick(['a','b','c','d']),
+      priorLosses:Math.random()<.13,hasAlarm:Math.random()<.62};
+  },
+  claims(){
+    const age=rand(20,72);
+    return{firstName:pick(FIRST),lastName:pick(LAST),dob:dobOf(age),zip:genZip(),
+      claimType:pick(['collision','comprehensive','liability','property_damage','bodily_injury','fire','theft']),
+      lossDate:dobOf(rand(0,1)).substr(0,10),
+      lossLocation:genZip()+' '+pick(['Main St','Oak Ave','Park Blvd','River Rd','Highway 101','Commerce Dr']),
+      lossDesc:'Vehicle/property sustained damage due to covered incident. Claimant provided timely notification.',
+      estimatedLoss:String(rand(800,55000)),injuryInvolved:Math.random()<.28,
+      policeReport:Math.random()<.58,witnessAvailable:Math.random()<.42,
+      coverageType:pick(['basic','standard','premium']),
+      adjusterNotes:'Initial assessment pending. Field inspection scheduled.'};
+  }
+};
+
+function doAutoGen(){
+  const gen=GEN[S.lob];if(!gen)return;
+  S.form=gen();
+  audit('Auto-generated synthetic test data','auto');
+  toast('Test data populated!','success');
+  renderFormStep(S.step);
+}
+
+/* ══════════════════════════ VALIDATION ══════════════════════════ */
+function validate(){
+  const f=S.form;const errs={};
+  if(!f.firstName?.trim())errs.firstName='First name required';
+  if(!f.lastName?.trim())errs.lastName='Last name required';
+  if(!f.dob){errs.dob='Date of birth required';}
+  else{
+    const age=Math.floor((Date.now()-new Date(f.dob))/(365.25*24*3600*1000));
+    if(age<18)errs.dob='Must be 18 or older';
+    if(S.lob==='auto'&&f.drivingExp&&parseInt(f.drivingExp)>age-18)
+      errs.drivingExp='Max '+(Math.max(0,age-18))+' yrs (age−18)';
+  }
+  if(!f.zip?.trim()||!/^\d{5}$/.test(f.zip.trim()))errs.zip='Valid 5-digit ZIP';
+  if(S.lob==='auto'){
+    if(!f.licenseNum?.trim())errs.licenseNum='License # required';
+    if(f.vin&&f.vin.length!==17)errs.vin='VIN must be 17 chars';
+  }
+  if(S.lob==='claims'){
+    if(!f.lossDate)errs.lossDate='Loss date required';
+    if(!f.claimType)errs.claimType='Claim type required';
+  }
+  return errs;
+}
+
+function showErrors(errs){
+  Object.keys(errs).forEach(k=>{
+    const el=document.getElementById('f-'+k);
+    if(el){const w=el.closest('.field');if(w){w.classList.add('has-error');const e=w.querySelector('.err-msg');if(e)e.textContent=errs[k];}}
+  });
+}
+function clearErrors(){document.querySelectorAll('.field.has-error').forEach(el=>el.classList.remove('has-error'))}
+
+/* ══════════════════════════ COLLECT ══════════════════════════ */
+function collectForm(){
+  // Step 4 is the Review screen — no input fields exist in the DOM.
+  // Never overwrite S.form from an empty DOM; just keep what is already saved.
+  if(S.step===4) return;
+
+  const base={};
+  // Only collect a field if it actually exists in the DOM right now
+  function safe(id){const el=document.getElementById(id);return el?el.value:undefined;}
+  function safeChk(id){const el=document.getElementById(id);return el?el.checked:undefined;}
+  function safeRad(sel){const el=document.querySelector(sel);return el?el.value:undefined;}
+
+  function merge(obj){
+    Object.keys(obj).forEach(k=>{if(obj[k]!==undefined && obj[k]!=='') base[k]=obj[k];});
+  }
+
+  merge({
+    firstName:safe('f-firstName'),lastName:safe('f-lastName'),
+    dob:safe('f-dob'),zip:safe('f-zip')
+  });
+
+  if(S.lob==='auto') merge({
+    licenseNum:safe('f-licenseNum'),drivingExp:safe('f-drivingExp'),
+    vehicleMake:safe('f-make'),vehicleModel:safe('f-model'),
+    modelYear:safe('f-year'),vin:safe('f-vin'),
+    usage:safeRad('input[name=usage]:checked')||S.form.usage||'personal',
+    mileage:safe('f-mileage'),deductible:safe('f-deductible'),
+    coverage:S.form.coverage||'standard',
+    accidents:safeChk('f-accidents')??S.form.accidents,
+    violations:safeChk('f-violations')??S.form.violations
+  });
+
+  if(S.lob==='property') merge({
+    propertyType:safe('f-propType'),yearBuilt:safe('f-yearBuilt'),sqft:safe('f-sqft'),
+    constructionType:safe('f-constType'),roofType:safe('f-roofType'),numBedrooms:safe('f-bedrooms'),
+    dwellingCoverage:safe('f-dwellingCov'),personalPropCoverage:safe('f-propCov'),
+    liabilityCoverage:safe('f-liabCov'),deductible:safe('f-deductible'),
+    coverage:S.form.coverage||'standard',
+    usage:safeRad('input[name=pusage]:checked')||S.form.usage||'owner',
+    hasPool:safeChk('f-pool')??S.form.hasPool,
+    hasAlarm:safeChk('f-alarm')??S.form.hasAlarm,
+    priorLosses:safeChk('f-priorLosses')??S.form.priorLosses
+  });
+
+  if(S.lob==='dwelling') merge({
+    propertyType:safe('f-dwellType'),yearBuilt:safe('f-yearBuilt'),sqft:safe('f-sqft'),
+    numUnits:safe('f-numUnits'),constructionType:safe('f-constType'),roofType:safe('f-roofType'),
+    monthlyRent:safe('f-rent'),dwellingCoverage:safe('f-dwellingCov'),
+    lossOfRental:safe('f-lossRental'),deductible:safe('f-deductible'),
+    coverage:S.form.coverage||'standard',fireProtection:safe('f-fireProtection'),
+    priorLosses:safeChk('f-priorLosses')??S.form.priorLosses,
+    hasAlarm:safeChk('f-alarm')??S.form.hasAlarm
+  });
+
+  if(S.lob==='claims') merge({
+    claimType:safe('f-claimType'),lossDate:safe('f-lossDate'),lossLocation:safe('f-lossLocation'),
+    lossDesc:safe('f-lossDesc'),estimatedLoss:safe('f-estLoss'),coverageType:safe('f-covType'),
+    injuryInvolved:safeChk('f-injury')??S.form.injuryInvolved,
+    policeReport:safeChk('f-police')??S.form.policeReport,
+    witnessAvailable:safeChk('f-witness')??S.form.witnessAvailable,
+    adjusterNotes:safe('f-adjNotes')
+  });
+
+  S.form={...S.form,...base};
+}
+
+/* ══════════════════════════ POLICY ACTIONS ══════════════════════════ */
+function doDraft(){
+  collectForm();
+  if(!S.polId)S.polId=uid('DFT');
+  S.polStatus='draft';syncPolicy();
+  audit('Drafted: '+S.polId,'draft');
+  toast('Draft saved — '+S.polId,'warn');
+  renderFormStep(S.step);
+}
+
+function doCreate(){
+  // On step 4 (Review), there are no DOM inputs — S.form already holds all collected data.
+  // Only call collectForm() when we are on an actual form step (2 or 3).
+  if(S.step!==4) collectForm();
+  clearErrors();
+  const errs=validate();
+  if(Object.keys(errs).length){
+    // If we're on step 4 and validation fails, jump back to first broken step
+    if(S.step===4){
+      const autoFields=['firstName','lastName','dob','zip','licenseNum','vin','drivingExp'];
+      const step2Fields=['firstName','lastName','dob','zip','licenseNum','vin','drivingExp','claimType','lossDate'];
+      const hasStep2Error=Object.keys(errs).some(k=>step2Fields.includes(k));
+      S.step=hasStep2Error?2:3;
+      renderFormStep(S.step);
+      // Re-run showErrors after re-render (fields now exist in DOM)
+      setTimeout(()=>{showErrors(errs);toast('Fix validation errors before creating','error');},50);
+    } else {
+      showErrors(errs);
+      toast('Fix validation errors before creating','error');
+    }
+    return;
+  }
+  if(!S.polId)S.polId=uid('POL');
+  S.polStatus='created';
+  syncPolicy();
+  audit('Created: '+S.polId+' — '+S.form.firstName+' '+S.form.lastName,'create');
+  toast('Policy created — '+S.polId,'success');
+  renderFormStep(S.step);
+}
+
+function doIssue(){
+  if(S.polStatus!=='created'){toast('Must be Created first','error');return}
+  S.polStatus='issued';syncPolicy();
+  audit('ISSUED & LOCKED: '+S.polId,'issue');
+  toast('Policy '+S.polId+' issued!','success');
+  renderFormStep(S.step);
+}
+
+function doReset(){
+  S.form={};S.polId=null;S.polStatus=null;S.step=2;
+  audit('Form reset');toast('Ready for new policy','info');
+  renderFormStep(2);
+}
+function syncPolicy(){
+  const lobj=LOBS.find(l=>l.id===S.lob)||{name:S.lob};
+  const p={id:S.polId,lob:lobj.name,lobId:S.lob,insured:(S.form.firstName||'?')+' '+(S.form.lastName||''),coverage:cap(S.form.coverage||S.form.coverageType||'standard'),zip:S.form.zip||'—',status:S.polStatus,ts:Date.now(),user:S.user};
+  const i=S.policies.findIndex(x=>x.id===S.polId);
+  if(i>=0)S.policies[i]=p;else S.policies.push(p);
+}
+
+/* ══════════════════════════ BULK GENERATE ══════════════════════════ */
+async function doBulkGen(){
+  if(S.bulkRunning)return;S.bulkRunning=true;
+  const count=S.bulkCount;const lob=S.bulkLob;const gen=GEN[lob];
+  if(!gen){toast('Generator not available','error');S.bulkRunning=false;return}
+  audit('Bulk generation started: '+count+' '+lob+' policies','bulk');
+  toast('Generating '+count+' synthetic policies...','purple');
+  const pl=document.getElementById('bulk-progress-fill');
+  const ps=document.getElementById('bulk-status');
+  const pb=document.getElementById('bulk-progress');
+  if(pb)pb.style.display='block';
+  for(let i=0;i<count;i++){
+    await new Promise(r=>setTimeout(r,120));
+    const f=gen();const id=uid('BLK');
+    const lobj=LOBS.find(l=>l.id===lob)||{name:lob};
+    S.policies.push({id,lob:lobj.name,lobId:lob,insured:f.firstName+' '+f.lastName,coverage:cap(f.coverage||f.coverageType||'standard'),zip:f.zip||'—',status:'created',ts:Date.now(),user:S.user});
+    audit('Bulk['+(i+1)+'/'+count+'] created: '+id,'bulk');
+    if(pl)pl.style.width=((i+1)/count*100)+'%';
+    if(ps)ps.textContent=(i+1)+' / '+count+' generated';
+  }
+  S.bulkRunning=false;toast('✓ '+count+' policies generated!','success');
+  setTimeout(()=>{S.sideTab='policies';renderDashboard()},600);
+}
+
+/* ══════════════════════════ EXPORT ══════════════════════════ */
+function doExport(fmt){
+  const policies=filteredPolicies();
+  if(!policies.length){toast('No records to export','warn');return}
+  if(fmt==='csv'){
+    const hdr='Policy ID,LOB,Insured,Coverage,ZIP,Status,User,Timestamp';
+    const rows=policies.map(p=>[p.id,p.lob,'"'+p.insured+'"',p.coverage,p.zip,p.status,p.user,new Date(p.ts).toISOString()].join(','));
+    const blob=new Blob([[hdr,...rows].join('\n')],{type:'text/csv'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tdm_policies_'+Date.now()+'.csv';a.click();
+    audit('Exported '+policies.length+' policies to CSV','export');toast('Exported '+policies.length+' records as CSV','success');
+  }else if(fmt==='json'){
+    const blob=new Blob([JSON.stringify(policies,null,2)],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tdm_policies_'+Date.now()+'.json';a.click();
+    audit('Exported '+policies.length+' policies to JSON','export');toast('Exported '+policies.length+' records as JSON','success');
+  }
+}
+function doExportAudit(){
+  const rows=S.audit.map(a=>a.time+'\t'+a.user+'\t'+a.msg+'\t'+a.badge).join('\n');
+  const blob=new Blob(['Time\tUser\tMessage\tBadge\n'+rows],{type:'text/plain'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tdm_audit_'+Date.now()+'.txt';a.click();
+  toast('Audit log exported','success');
+}
+
+/* ══════════════════════════ NAV ══════════════════════════ */
+function goKiosk(){S.view='kiosk';render()}
+function goTab(t){S.sideTab=t;renderDashboard()}
+function goStep3(){collectForm();S.step=3;audit('Step 3: Coverage');renderFormStep(3)}
+function goReview(){
+  // Snapshot all form data while step 2/3 DOM fields still exist, THEN switch to step 4
+  collectForm();
+  S.step=4;
+  audit('Step 4: Review');
+  renderFormStep(4);
+}
+function goBack(){
+  // On step 4 there are no DOM fields — skip collectForm to protect saved data
+  if(S.step===4){
+    S.step=3;
+    renderFormStep(3);
+    return;
+  }
+  if(S.step>2){
+    S.step--;
+    collectForm();
+    renderFormStep(S.step);
+  }
+}
+function startNewPolicy(lob){S.lob=lob;S.form={};S.polId=null;S.polStatus=null;S.step=2;S.view='form';audit('Started new '+lob+' policy');renderFormStep(2)}
+function filteredPolicies(){
+  return S.policies.filter(p=>{
+    const matchQ=!S.searchQ||p.id.toLowerCase().includes(S.searchQ)||p.insured.toLowerCase().includes(S.searchQ)||p.lob.toLowerCase().includes(S.searchQ);
+    const matchS=S.filterStatus==='all'||p.status===S.filterStatus;
+    const matchL=S.filterLob==='all'||p.lobId===S.filterLob;
+    return matchQ&&matchS&&matchL;
+  });
+}
+
+/* ══════════════════════════ NAV BAR ══════════════════════════ */
+function navBar(active){
+  const tabs=[{id:'dashboard',icon:'📊',lbl:'Dashboard'},{id:'newpolicy',icon:'➕',lbl:'New Policy'},{id:'policies',icon:'📋',lbl:'All Policies'},{id:'bulk',icon:'⚡',lbl:'Bulk Generate'},{id:'export',icon:'📤',lbl:'Export'},{id:'audit',icon:'🔍',lbl:'Audit Log'}];
+  return`<nav class="nav">
+    <div class="nav-logo" onclick="S.sideTab='overview';renderDashboard()">
+      <div class="nav-mark">TD</div>
+      <div class="nav-brand">TDM Portal<small>Insurance · QA Platform</small></div>
+    </div>
+    <div class="nav-tabs">${tabs.map(t=>`<button class="nav-tab ${active===t.id?'active':''}" onclick="handleNavTab('${t.id}')"><span class="nt-icon">${t.icon}</span>${t.lbl}${t.id==='policies'&&S.policies.length?'<span style="background:rgba(255,255,255,.2);padding:1px 6px;border-radius:10px;font-size:9px;margin-left:2px">'+S.policies.length+'</span>':''}</button>`).join('')}</div>
+    <div class="nav-right">
+      <div class="nav-user">
+        <div class="nav-avatar">${(S.user||'?').charAt(0).toUpperCase()}</div>
+        <span class="nav-uname">${S.user||''}</span>
+        <span class="nav-badge">QA</span>
+      </div>
+      <button class="btn-nav" onclick="doLogout()">Sign out</button>
+    </div>
+  </nav>`;
+}
+function handleNavTab(t){
+  if(t==='newpolicy'){S.view='kiosk';render();return}
+  S.view='dashboard';S.sideTab=t==='dashboard'?'overview':t;renderDashboard();
+}
+
+/* ══════════════════════════ LOGIN ══════════════════════════ */
+function renderLogin(){
+  document.getElementById('app').innerHTML=`
+  <nav class="nav"><div class="nav-logo"><div class="nav-mark">TD</div><div class="nav-brand">TDM Portal<small>Insurance · QA Platform</small></div></div></nav>
+  <div class="login-outer">
+    <div class="login-card">
+      <div class="login-logo">TD</div>
+      <h2>Welcome back</h2>
+      <p class="ls">Test Data Management · Insurance QA</p>
+      <div class="field" style="margin-bottom:11px">
+        <label>Username <span class="req">*</span></label>
+        <input id="l-u" placeholder="Enter username" autocomplete="off">
+        <span class="err-msg">Required</span>
+      </div>
+      <div class="field" style="margin-bottom:20px">
+        <label>Password <span class="req">*</span></label>
+        <input id="l-p" type="password" placeholder="Enter password">
+        <span class="err-msg">Required</span>
+      </div>
+      <button class="btn btn-primary fw" onclick="doLogin()" style="padding:10px;font-size:13px;width:100%;justify-content:center">Sign In →</button>
+      <p style="font-size:10px;color:var(--faint);text-align:center;margin-top:14px">Demo mode · Any credentials · v3.2.0</p>
+    </div>
+  </div>`;
+  document.getElementById('l-u').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('l-p').focus()});
+  document.getElementById('l-p').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+}
+function doLogin(){
+  const u=document.getElementById('l-u').value.trim();const p=document.getElementById('l-p').value;let ok=true;
+  if(!u){document.getElementById('l-u').closest('.field').classList.add('has-error');ok=false}
+  if(!p){document.getElementById('l-p').closest('.field').classList.add('has-error');ok=false}
+  if(!ok)return;
+  S.user=u;S.view='dashboard';S.sideTab='overview';
+  audit('Session started: '+u,'login');toast('Welcome, '+u+'!','success');renderDashboard();
+}
+function doLogout(){S.user=null;S.view='login';S.lob=null;S.step=1;S.form={};S.polId=null;S.polStatus=null;renderLogin()}
+
+/* ══════════════════════════ DASHBOARD ══════════════════════════ */
+function renderDashboard(){
+  S.view='dashboard';
+  const counts={};S.policies.forEach(p=>{counts[p.status]=(counts[p.status]||0)+1});
+  const byLob={};S.policies.forEach(p=>{byLob[p.lobId]=(byLob[p.lobId]||0)+1});
+  const total=S.policies.length;
+  const sideItems=[{id:'overview',icon:'📊',lbl:'Overview'},{id:'policies',icon:'📋',lbl:'Policy Records',count:total},{id:'bulk',icon:'⚡',lbl:'Bulk Generator'},{id:'export',icon:'📤',lbl:'Export Data'},{id:'audit',icon:'🔍',lbl:'Audit Log',count:S.audit.length}];
+  let content='';
+  if(S.sideTab==='overview')content=renderOverview(counts,byLob,total);
+  else if(S.sideTab==='policies')content=renderPolicies();
+  else if(S.sideTab==='bulk')content=renderBulk();
+  else if(S.sideTab==='export')content=renderExport();
+  else if(S.sideTab==='audit')content=renderAuditFull();
+  document.getElementById('app').innerHTML=`
+  ${navBar('dashboard')}
+  <div class="main">
+    <div class="sidebar">
+      ${sideItems.map(si=>`<div class="sb-section"><button class="sb-item ${S.sideTab===si.id?'active':''}" onclick="goTab('${si.id}')"><span class="si">${si.icon}</span>${si.lbl}${si.count!=null?'<span class="sc">'+si.count+'</span>':''}</button></div>`).join('')}
+      <div class="sb-sep"></div>
+      <div class="sb-section">
+        <div class="sb-label">Quick Create</div>
+        ${LOBS.map(l=>`<button class="sb-item" onclick="startNewPolicy('${l.id}')"><span class="si">${l.icon}</span>${l.name}</button>`).join('')}
+      </div>
+    </div>
+    <div class="page-content">${content}</div>
+  </div>`;
+  afterRender();
+}
+
+function renderOverview(counts,byLob,total){
+  const lobMax=Math.max(...Object.values(byLob),1);
+  const barColors={auto:'#2563EB',property:'#BE185D',dwelling:'#059669',claims:'#D97706'};
+  return`
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+    <div><h2 style="font-size:17px;font-weight:600">Dashboard Overview</h2><p style="font-size:12px;color:var(--muted)">Session started ${new Date(S.session.start).toLocaleTimeString()}</p></div>
+    <button class="btn btn-primary btn-sm" onclick="S.view='kiosk';render()">➕ New Policy</button>
+  </div>
+  <div class="metrics-grid">
+    <div class="metric-card mc-blue"><div class="metric-label">Total Policies</div><div class="metric-val">${total}</div><div class="metric-sub">This session</div><span class="metric-delta delta-up">↑ Active</span></div>
+    <div class="metric-card mc-green"><div class="metric-label">Issued</div><div class="metric-val" style="color:var(--success-mid)">${counts.issued||0}</div><div class="metric-sub">Locked & final</div></div>
+    <div class="metric-card mc-orange"><div class="metric-label">Created</div><div class="metric-val" style="color:var(--accent)">${counts.created||0}</div><div class="metric-sub">Pending issue</div></div>
+    <div class="metric-card mc-warn"><div class="metric-label">Drafts</div><div class="metric-val" style="color:var(--warn-mid)">${counts.draft||0}</div><div class="metric-sub">In progress</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <div class="card">
+      <div class="card-hd"><div class="card-hd-l"><div class="card-icon ci-blue">📊</div><div><div class="card-title">Policies by LOB</div><div class="card-sub">Distribution chart</div></div></div></div>
+      ${total===0?'<div class="no-data">No policies yet</div>':`
+      <div class="chart-bar-row">${LOBS.map(l=>{const v=byLob[l.id]||0;const pct=v/lobMax*100;return`<div class="bar-col"><div class="bar-inner" style="height:${Math.max(pct,3)}%;background:${barColors[l.id]}">${v>0?'<span class="bar-val">'+v+'</span>':''}</div><div class="bar-lbl">${l.name}</div></div>`}).join('')}</div>`}
+    </div>
+    <div class="card">
+      <div class="card-hd"><div class="card-hd-l"><div class="card-icon ci-green">📋</div><div><div class="card-title">Recent Policies</div><div class="card-sub">Last 5 records</div></div></div><button class="btn btn-ghost btn-sm" onclick="goTab('policies')">View all</button></div>
+      ${S.policies.length===0?'<div class="no-data">No policies generated yet</div>':`
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>ID</th><th>Insured</th><th>LOB</th><th>Status</th></tr></thead>
+        <tbody>${S.policies.slice().reverse().slice(0,5).map(p=>`<tr><td class="td-mono">${p.id}</td><td>${p.insured}</td><td><span class="badge ${LOBS.find(l=>l.id===p.lobId)?.tagClass||''}">${p.lob}</span></td><td><span class="badge b-${p.status}"><span class="b-dot"></span>${cap(p.status)}</span></td></tr>`).join('')}</tbody>
+      </table></div>`}
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-hd"><div class="card-hd-l"><div class="card-icon ci-purple">🔍</div><div><div class="card-title">Recent Audit Activity</div></div></div><button class="btn btn-ghost btn-sm" onclick="goTab('audit')">Full log</button></div>
+    <div class="audit-wrap" style="max-height:160px"><div class="audit-hd">Audit Events</div><div id="audit-list"></div></div>
+  </div>`;
+}
+
+function renderPolicies(){
+  const filtered=filteredPolicies();
+  return`
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+    <div><h2 style="font-size:17px;font-weight:600">Policy Records</h2><p style="font-size:12px;color:var(--muted)">${S.policies.length} total · ${filtered.length} shown</p></div>
+    <div style="display:flex;gap:8px"><button class="btn btn-ghost btn-sm" onclick="doExport('csv')">⬇ CSV</button><button class="btn btn-ghost btn-sm" onclick="doExport('json')">⬇ JSON</button></div>
+  </div>
+  <div class="search-bar">
+    <input class="search-input" placeholder="Search by ID, name, or LOB..." value="${S.searchQ}" oninput="S.searchQ=this.value;renderDashboard()">
+    <select style="background:var(--white);border:1.5px solid var(--border);border-radius:var(--r);padding:7px 10px;font-size:12px;font-family:inherit;color:var(--text)" onchange="S.filterStatus=this.value;renderDashboard()">
+      <option value="all" ${S.filterStatus==='all'?'selected':''}>All Statuses</option>
+      <option value="draft" ${S.filterStatus==='draft'?'selected':''}>Draft</option>
+      <option value="created" ${S.filterStatus==='created'?'selected':''}>Created</option>
+      <option value="issued" ${S.filterStatus==='issued'?'selected':''}>Issued</option>
+    </select>
+    <select style="background:var(--white);border:1.5px solid var(--border);border-radius:var(--r);padding:7px 10px;font-size:12px;font-family:inherit;color:var(--text)" onchange="S.filterLob=this.value;renderDashboard()">
+      <option value="all" ${S.filterLob==='all'?'selected':''}>All LOBs</option>
+      ${LOBS.map(l=>`<option value="${l.id}" ${S.filterLob===l.id?'selected':''}>${l.name}</option>`).join('')}
+    </select>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden">
+    ${filtered.length===0?'<div class="no-data">No policies match your filters</div>':`
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Policy ID</th><th>LOB</th><th>Insured</th><th>Coverage</th><th>ZIP</th><th>Status</th><th>User</th><th>Time</th></tr></thead>
+      <tbody>${filtered.slice().reverse().map(p=>`<tr><td class="td-mono">${p.id}</td><td><span class="badge ${LOBS.find(l=>l.id===p.lobId)?.tagClass||''}"><span class="b-dot"></span>${p.lob}</span></td><td style="font-weight:500">${p.insured}</td><td class="td-muted">${p.coverage||'—'}</td><td class="td-muted">${p.zip||'—'}</td><td><span class="badge b-${p.status}"><span class="b-dot"></span>${cap(p.status)}</span></td><td class="td-muted">${p.user||'—'}</td><td class="td-muted">${new Date(p.ts).toLocaleTimeString()}</td></tr>`).join('')}</tbody>
+    </table></div>`}
+  </div>`;
+}
+
+function renderBulk(){
+  return`
+  <div style="margin-bottom:16px"><h2 style="font-size:17px;font-weight:600">Bulk Policy Generator</h2><p style="font-size:12px;color:var(--muted)">Generate multiple synthetic test records in one click</p></div>
+  <div class="card">
+    <div class="card-hd"><div class="card-hd-l"><div class="card-icon ci-orange">⚡</div><div><div class="card-title">Configuration</div><div class="card-sub">Set LOB and count, then generate</div></div></div></div>
+    <div class="section-hd">Select Line of Business</div>
+    <div class="bulk-grid">${LOBS.map(l=>`<div class="bulk-card ${S.bulkLob===l.id?'bsel':''}" onclick="S.bulkLob='${l.id}';renderDashboard()"><div class="bc-icon">${l.icon}</div><div class="bc-name">${l.name}</div><div class="bc-desc">${['Vehicle policies','Property policies','Dwelling policies','Claims records'][LOBS.indexOf(l)]}</div></div>`).join('')}</div>
+    <div class="sep"></div>
+    <div class="frow c3">
+      <div class="field"><label>Number of Records</label><select onchange="S.bulkCount=parseInt(this.value)">${[5,10,25,50,100].map(n=>`<option value="${n}" ${S.bulkCount===n?'selected':''}>${n} records</option>`).join('')}</select></div>
+      <div class="field"><label>Policy Status</label><select><option>Created (default)</option></select></div>
+      <div class="field"><label>Coverage Mix</label><select><option>Random (default)</option><option>Basic only</option><option>Standard only</option><option>Premium only</option></select></div>
+    </div>
+    <div class="sep"></div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="btn btn-accent" onclick="doBulkGen()" ${S.bulkRunning?'disabled':''}>${S.bulkRunning?'⏳ Generating...':'⚡ Generate '+S.bulkCount+' Records'}</button>
+      <span style="font-size:11px;color:var(--muted)" id="bulk-status">${S.bulkRunning?'Running...':''}</span>
+    </div>
+    <div class="progress-bar" id="bulk-progress" style="display:${S.bulkRunning?'block':'none'};margin-top:10px"><div class="progress-fill" id="bulk-progress-fill" style="width:0%"></div></div>
+  </div>`;
+}
+
+function renderExport(){
+  const total=S.policies.length;
+  const issued=S.policies.filter(p=>p.status==='issued').length;
+  const created=S.policies.filter(p=>p.status==='created').length;
+  const draft=S.policies.filter(p=>p.status==='draft').length;
+  return`
+  <div style="margin-bottom:16px"><h2 style="font-size:17px;font-weight:600">Export Data</h2><p style="font-size:12px;color:var(--muted)">Download policy records and audit logs</p></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+    <div class="metric-card mc-blue"><div class="metric-label">Total Records</div><div class="metric-val">${total}</div><div class="metric-sub">Available for export</div></div>
+    <div class="metric-card mc-green"><div class="metric-label">Audit Events</div><div class="metric-val">${S.audit.length}</div><div class="metric-sub">Logged this session</div></div>
+  </div>
+  <div class="card">
+    <div class="card-hd"><div class="card-hd-l"><div class="card-icon ci-blue">📥</div><div><div class="card-title">Policy Export</div></div></div></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px">
+      <div style="background:var(--neutral);border-radius:var(--r);padding:12px;text-align:center"><div style="font-size:20px;font-weight:700;color:var(--success-mid)">${issued}</div><div style="font-size:10px;color:var(--muted)">Issued</div></div>
+      <div style="background:var(--neutral);border-radius:var(--r);padding:12px;text-align:center"><div style="font-size:20px;font-weight:700;color:var(--brand)">${created}</div><div style="font-size:10px;color:var(--muted)">Created</div></div>
+      <div style="background:var(--neutral);border-radius:var(--r);padding:12px;text-align:center"><div style="font-size:20px;font-weight:700;color:var(--warn-mid)">${draft}</div><div style="font-size:10px;color:var(--muted)">Draft</div></div>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-primary" onclick="doExport('csv')" ${!total?'disabled':''}>⬇ Export CSV</button>
+      <button class="btn btn-ghost" onclick="doExport('json')" ${!total?'disabled':''}>⬇ Export JSON</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-hd"><div class="card-hd-l"><div class="card-icon ci-purple">🔍</div><div><div class="card-title">Audit Log Export</div></div></div></div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:12px">${S.audit.length} events recorded this session.</p>
+    <button class="btn btn-ghost" onclick="doExportAudit()" ${!S.audit.length?'disabled':''}>⬇ Export Audit Log (.txt)</button>
+  </div>`;
+}
+
+function renderAuditFull(){
+  return`
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+    <div><h2 style="font-size:17px;font-weight:600">Audit Log</h2><p style="font-size:12px;color:var(--muted)">${S.audit.length} events</p></div>
+    <button class="btn btn-ghost btn-sm" onclick="doExportAudit()">⬇ Export</button>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden">
+    ${S.audit.length===0?'<div class="no-data">No audit events yet</div>':`
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Time</th><th>User</th><th>Event</th><th>Type</th></tr></thead>
+      <tbody>${S.audit.map(a=>`<tr><td class="td-mono" style="font-size:11px">${a.time}</td><td><span style="font-size:11px;font-weight:600;color:var(--brand)">${a.user}</span></td><td style="font-size:11px;color:var(--muted)">${a.msg}</td><td>${a.badge?'<span class="ab ab-'+a.badge+'" style="display:inline-block">'+a.badge.toUpperCase()+'</span>':'-'}</td></tr>`).join('')}</tbody>
+    </table></div>`}
+  </div>`;
+}
+
+/* ══════════════════════════ KIOSK ══════════════════════════ */
+function renderKiosk(){
+  document.getElementById('app').innerHTML=`
+  ${navBar('newpolicy')}
+  <div style="display:flex;justify-content:center;padding:24px">
+    <div style="width:100%;max-width:860px">
+      <div style="margin-bottom:20px"><h2 style="font-size:17px;font-weight:600">Select Line of Business</h2><p style="font-size:12px;color:var(--muted)">Choose a product line to generate test policy data</p></div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px">
+        ${LOBS.map((l,i)=>`
+          <div class="card" style="cursor:pointer;border:2px solid ${S.lob===l.id?'var(--brand)':'var(--border2)'};background:${S.lob===l.id?'var(--brand-pale)':'var(--white)'};transition:all .2s" onclick="selectLob('${l.id}')">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+              <span class="badge ${l.tagClass}">${l.name.toUpperCase()}</span>
+              ${S.lob===l.id?'<span style="color:var(--brand);font-size:16px;font-weight:700">✓</span>':''}
+            </div>
+            <div style="font-size:26px;margin-bottom:8px">${l.icon}</div>
+            <div style="font-size:14px;font-weight:600;margin-bottom:3px">${l.name}</div>
+            <div style="font-size:11px;color:var(--muted)">${['Personal & commercial vehicle policies','Homeowner & renter coverage programs','Dwelling fire & landlord policies','First-notice & claims processing'][i]}</div>
+          </div>`).join('')}
+      </div>
+      <div style="margin-top:18px;display:flex;gap:10px">
+        <button class="btn btn-primary" onclick="proceedKiosk()" ${S.lob?'':'disabled'} style="padding:9px 22px">Continue to Policy Form →</button>
+        <button class="btn btn-ghost" onclick="S.sideTab='overview';renderDashboard()">← Back to Dashboard</button>
+      </div>
+    </div>
+  </div>`;
+}
+function selectLob(id){S.lob=id;audit('LOB selected: '+LOBS.find(l=>l.id===id)?.name);renderKiosk()}
+function proceedKiosk(){if(!S.lob)return;S.form={};S.polId=null;S.polStatus=null;S.step=2;S.view='form';audit('Policy creation started');renderFormStep(2)}
+
+/* ══════════════════════════ FORM STEPS ══════════════════════════ */
+function stepperHtml(active){
+  const steps=[{n:1,lbl:'LOB',t:'Selection'},{n:2,lbl:'Step 2',t:S.lob==='claims'?'Claimant Info':'Personal Info'},{n:3,lbl:'Step 3',t:'Coverage'},{n:4,lbl:'Step 4',t:'Review'}];
+  return`<div class="stepper">${steps.map(s=>`<div class="step ${active===s.n?'active':active>s.n?'done':''}"><div class="step-c">${active>s.n?'✓':s.n}</div><div class="step-info"><div class="step-lbl">${s.lbl}</div><div class="step-ttl">${s.t}</div></div></div>`).join('')}</div>`;
+}
+function polBannerHtml(){
+  if(!S.polId)return'';
+  const f=S.form;const bc={draft:'draft-b',created:'created-b',issued:'issued-b'}[S.polStatus]||'';
+  return`<div class="pol-banner ${bc}"><div class="pol-top"><span class="pol-id">${S.polId}</span><span class="badge b-${S.polStatus}"><span class="b-dot"></span>${cap(S.polStatus)}</span></div>
+  <div class="pol-grid">
+    <div class="pc"><div class="pcl">Insured</div><div class="pcv">${(f.firstName||'—')+' '+(f.lastName||'')}</div></div>
+    <div class="pc"><div class="pcl">LOB</div><div class="pcv">${LOBS.find(l=>l.id===S.lob)?.name||S.lob}</div></div>
+    <div class="pc"><div class="pcl">Coverage</div><div class="pcv">${cap(f.coverage||f.coverageType||'—')}</div></div>
+    <div class="pc"><div class="pcl">ZIP</div><div class="pcv">${f.zip||'—'}</div></div>
+    <div class="pc"><div class="pcl">User</div><div class="pcv">${S.user}</div></div>
+    <div class="pc"><div class="pcl">Saved</div><div class="pcv">${new Date().toLocaleTimeString()}</div></div>
+  </div></div>`;
+}
+
+function renderFormStep(step){
+  S.step=step;const f=S.form;const issued=S.polStatus==='issued';const dis=issued?'disabled':'';
+  let body='';
+  if(step===2)body=autoGenBarHtml()+formPersonalHtml(f,dis)+lobStep2Html(f,dis)+auditBlock();
+  else if(step===3)body=(issued?'<div class="issued-banner">🔒 Policy issued — read-only.</div>':'')+lobStep3Html(f,dis)+auditBlock();
+  else if(step===4)body=reviewHtml(f);
+  const actionBtns=`<div class="action-bar"><div class="al">
+    ${step<4&&!issued?'<button class="btn btn-draft" onclick="doDraft()">💾 Draft</button>':''}
+    ${step>=3&&step<4&&!issued?'<button class="btn btn-primary" onclick="doCreate()">📝 Create Policy</button>':''}
+    ${step>=3&&S.polStatus==='created'&&step<4?'<button class="btn btn-success" onclick="doIssue()">✅ Issue Policy</button>':''}
+    ${step===4&&!issued?'<button class="btn btn-primary" onclick="doCreate()">📝 Confirm &amp; Create</button>':''}
+    ${step===4&&S.polStatus==='created'?'<button class="btn btn-success" onclick="doIssue()">✅ Issue Policy</button>':''}
+    ${issued?'<button class="btn btn-ghost" onclick="doReset()">🔄 New Policy</button>':''}
+  </div><div class="ar">
+    ${step>2?'<button class="btn btn-ghost" onclick="goBack()">← Back</button>':''}
+    ${step===2?'<button class="btn btn-primary" onclick="goStep3()">Next: Coverage →</button>':''}
+    ${step===3&&!issued?'<button class="btn btn-primary" onclick="goReview()">Review &amp; Confirm →</button>':''}
+  </div></div>`;
+  document.getElementById('app').innerHTML=navBar('')+stepperHtml(step)+`<div style="display:flex;justify-content:center;padding:20px;min-height:calc(100vh - 54px - 49px - 49px)"><div style="width:100%;max-width:860px">${polBannerHtml()}${body}</div></div>`+actionBtns;
+  afterRender();
+}
+
+function autoGenBarHtml(){return`<div class="autogen-bar"><span>🧪 Auto-fill all fields with realistic ${LOBS.find(l=>l.id===S.lob)?.name} synthetic test data</span><button class="btn btn-accent btn-sm" onclick="doAutoGen()">⚡ Auto-Generate</button></div>`}
+function formPersonalHtml(f,dis){return`<div class="card"><div class="card-hd"><div class="card-hd-l"><div class="card-icon ci-blue">👤</div><div><div class="card-title">Personal Details</div><div class="card-sub">Primary insured / claimant</div></div></div></div><div class="frow c2"><div class="field"><label>First Name <span class="req">*</span></label><input id="f-firstName" ${dis} placeholder="John" value="${f.firstName||''}"><span class="err-msg"></span></div><div class="field"><label>Last Name <span class="req">*</span></label><input id="f-lastName" ${dis} placeholder="Smith" value="${f.lastName||''}"><span class="err-msg"></span></div></div><div class="frow c2"><div class="field"><label>Date of Birth <span class="req">*</span></label><input id="f-dob" type="date" ${dis} max="${new Date().toISOString().split('T')[0]}" value="${f.dob||''}"><span class="err-msg">Must be 18+</span></div><div class="field"><label>ZIP Code <span class="req">*</span></label><input id="f-zip" ${dis} placeholder="90210" maxlength="5" value="${f.zip||''}"><span class="err-msg">5-digit ZIP required</span></div></div></div>`}
+function lobStep2Html(f,dis){if(S.lob==='auto')return autoStep2(f,dis);if(S.lob==='property')return propStep2(f,dis);if(S.lob==='dwelling')return dwellStep2(f,dis);if(S.lob==='claims')return claimsStep2(f,dis);return''}
+function lobStep3Html(f,dis){if(S.lob==='auto')return autoStep3(f,dis);if(S.lob==='property')return propStep3(f,dis);if(S.lob==='dwelling')return dwellStep3(f,dis);if(S.lob==='claims')return claimsStep3(f,dis);return''}
+function covTabsHtml(f,plans){const c=f.coverage||f.coverageType||'standard';return`<div class="cov-tabs">${plans.map(p=>`<div class="ct ${c===p.k?'csel':''}" onclick="setCov('${p.k}')"><div class="ctn">${p.n}</div><div class="ctp">${p.p}</div></div>`).join('')}</div>`}
+function setCov(c){S.form.coverage=c;S.form.coverageType=c;collectForm();S.form.coverage=c;S.form.coverageType=c;renderFormStep(S.step)}
+
+function autoStep2(f,dis){return`<div class="card"><div class="card-hd"><div class="card-hd-l"><div class="card-icon ci-blue">🪪</div><div><div class="card-title">Driver Details</div></div></div></div><div class="frow c2"><div class="field"><label>Driver License # <span class="req">*</span></label><input id="f-licenseNum" ${dis} placeholder="DL123456" value="${f.licenseNum||''}"><span class="err-msg"></span></div><div class="field"><label>Driving Experience (yrs)</label><input id="f-drivingExp" type="number" ${dis} min="0" max="60" placeholder="5" value="${f.drivingExp||''}"><span class="err-msg"></span><span class="hint-text">Must be ≤ Age − 18</span></div></div></div><div class="card"><div class="card-hd"><div class="card-hd-l"><div class="card-icon ci-orange">🚗</div><div><div class="card-title">Vehicle Details</div></div></div></div><div class="frow c2"><div class="field"><label>Make</label><select id="f-make" ${dis} onchange="updateModels()"><option value="">Select Make</option>${MAKES.map(m=>`<option ${f.vehicleMake===m?'selected':''}>${m}</option>`).join('')}</select></div><div class="field"><label>Model</label><select id="f-model" ${dis}><option value="">Select Model</option>${(MODELS[f.vehicleMake]||[]).map(m=>`<option ${f.vehicleModel===m?'selected':''}>${m}</option>`).join('')}</select></div></div><div class="frow c3"><div class="field"><label>Year</label><input id="f-year" type="number" ${dis} min="1990" max="2025" placeholder="2022" value="${f.modelYear||''}"></div><div class="field" style="grid-column:span 2"><label>VIN (17 chars)</label><input id="f-vin" ${dis} placeholder="1HGBH41JXMN109186" maxlength="17" value="${f.vin||''}" oninput="this.value=this.value.toUpperCase()"><span class="err-msg">Must be 17 characters</span></div></div></div>`}
+function autoStep3(f,dis){return`<div class="card"><div class="card-hd"><div class="card-hd-l"><div class="card-icon ci-blue">🛡️</div><div><div class="card-title">Coverage Details</div></div></div></div><div class="frow c2"><div class="field"><label>Vehicle Usage</label><div class="radio-group"><label class="rpill"><input type="radio" name="usage" value="personal" ${(f.usage||'personal')==='personal'?'checked':''} ${dis}><div class="rdot"></div>Personal</label><label class="rpill"><input type="radio" name="usage" value="commercial" ${f.usage==='commercial'?'checked':''} ${dis}><div class="rdot"></div>Commercial</label></div></div><div class="field"><label>Annual Mileage</label><input id="f-mileage" type="number" ${dis} placeholder="12000" value="${f.mileage||''}"></div></div><div class="field mt"><label>Coverage Level</label>${covTabsHtml(f,[{k:'basic',n:'Basic',p:'Liability · $450/yr'},{k:'standard',n:'Standard',p:'Comp+Collision · $920/yr'},{k:'premium',n:'Premium',p:'Full · $1,480/yr'}])}</div><div class="field mt"><label>Deductible</label><select id="f-deductible" ${dis}>${['250','500','750','1000','1500','2000'].map(v=>`<option ${(f.deductible||'500')===v?'selected':''}value="${v}">$${parseInt(v).toLocaleString()}</option>`).join('')}</select></div></div><div class="card"><div class="card-hd"><div class="card-hd-l"><div class="card-icon ci-warn">⚠️</div><div><div class="card-title">Driving History (last 5 yrs)</div></div></div></div><div class="check-grid"><label class="ci-row"><input type="checkbox" id="f-accidents" ${f.accidents?'checked':''} ${dis}><span>Any Accidents</span></label><label class="ci-row"><input type="checkbox" id="f-violations" ${f.violations?'checked':''} ${dis}><span>Any Traffic Violations</span></label></div>${(f.accidents||f.violations)?'<div class="risk-alert"><span>⚠</span><span>Risk flags active — surcharge may apply.</span></div>':''}</div>`}
+function propStep2(f,dis){return`<div class="card"><div class="card-hd"><div class="card-hd-l"><div class="card-icon ci-blue">🏠</div><div><div class="card-title">Property Details</div></div></div></div><div class="frow c2"><div class="field"><label>Property Type</label><select id="f-propType" ${dis}><option value="">Select</option><option value="single_family" ${f.propertyType==='single_family'?'selected':''}>Single Family</option><option value="condo" ${f.propertyType==='condo'?'selected':''}>Condo</option><option value="townhouse" ${f.propertyType==='townhouse'?'selected':''}>Townhouse</option><option value="multi_family" ${f.propertyType==='multi_family'?'selected':''}>Multi-Family</option></select></div><div class="field"><label>Year Built</label><input id="f-yearBuilt" type="number" ${dis} placeholder="2005" value="${f.yearBuilt||''}"></div></div><div class="frow c3"><div class="field"><label>Square Footage</label><input id="f-sqft" type="number" ${dis} placeholder="2000" value="${f.sqft||''}"></div><div class="field"><label>Construction</label><select id="f-constType" ${dis}><option value="">Select</option><option value="frame" ${f.constructionType==='frame'?'selected':''}>Frame</option><option value="masonry" ${f.constructionType==='masonry'?'selected':''}>Masonry</option><option value="mixed" ${f.constructionType==='mixed'?'selected':''}>Mixed</option></select></div><div class="field"><label>Roof Type</label><select id="f-roofType" ${dis}><option value="">Select</option><option value="asphalt_shingle" ${f.roofType==='asphalt_shingle'?'selected':''}>Asphalt Shingle</option><option value="metal" ${f.roofType==='metal'?'selected':''}>Metal</option><option value="tile" ${f.roofType==='tile'?'selected':''}>Tile</option><option value="flat" ${f.roofType==='flat'?'selected':''}>Flat</option></select></div></div><div class="frow c2"><div class="field"><label>Bedrooms</label><input id="f-bedrooms" type="number" ${dis} min="0" max="20" placeholder="3" value="${f.numBedrooms||''}"></div><div class="field"><label>Occupancy</label><div class="radio-group"><label class="rpill"><input type="radio" name="pusage" value="owner" ${(f.usage||'owner')==='owner'?'checked':''} ${dis}><div class="rdot"></div>Owner-Occupied</label><label class="rpill"><input type="radio" name="pusage" value="tenant" ${f.usage==='tenant'?'checked':''} ${dis}><div class="rdot"></div>Tenant</label></div></div></div></div>`}
+function propStep3(f,dis){return`<div class="card"><div class="card-hd"><div class="card-hd-l"><div class="card-icon ci-blue">💰</div><div><div class="card-title">Coverage Amounts</div></div></div></div><div class="frow c2"><div class="field"><label>Dwelling Coverage ($)</label><input id="f-dwellingCov" type="number" ${dis} placeholder="300000" value="${f.dwellingCoverage||''}"></div><div class="field"><label>Personal Property ($)</label><input id="f-propCov" type="number" ${dis} placeholder="75000" value="${f.personalPropCoverage||''}"></div></div><div class="frow c2"><div class="field"><label>Liability ($)</label><select id="f-liabCov" ${dis}>${['100000','200000','300000','500000'].map(v=>`<option ${(f.liabilityCoverage||'300000')===v?'selected':''}value="${v}">$${parseInt(v).toLocaleString()}</option>`).join('')}</select></div><div class="field"><label>Deductible</label><select id="f-deductible" ${dis}>${['500','1000','2500','5000'].map(v=>`<option ${(f.deductible||'1000')===v?'selected':''}value="${v}">$${parseInt(v).toLocaleString()}</option>`).join('')}</select></div></div><div class="field mt"><label>Coverage Level</label>${covTabsHtml(f,[{k:'basic',n:'Basic',p:'$620/yr'},{k:'standard',n:'Standard',p:'$1,240/yr'},{k:'premium',n:'Premium',p:'$2,100/yr'}])}</div></div><div class="card"><div class="card-hd"><div class="card-hd-l"><div class="card-icon ci-warn">🔒</div><div><div class="card-title">Risk Features</div></div></div></div><div class="check-grid"><label class="ci-row"><input type="checkbox" id="f-pool" ${f.hasPool?'checked':''} ${dis}><span>Swimming Pool</span></label><label class="ci-row"><input type="checkbox" id="f-alarm" ${f.hasAlarm?'checked':''} ${dis}><span>Security Alarm</span></label><label class="ci-row"><input type="checkbox" id="f-priorLosses" ${f.priorLosses?'checked':''} ${dis}><span>Prior Losses (5 yrs)</span></label></div>${f.priorLosses?'<div class="risk-alert"><span>⚠</span><span>Prior losses — underwriting review required.</span></div>':''}</div>`}
+function dwellStep2(f,dis){return`<div class="card"><div class="card-hd"><div class="card-hd-l"><div class="card-icon ci-green">🏡</div><div><div class="card-title">Rental Property Details</div></div></div></div><div class="frow c2"><div class="field"><label>Dwelling Type</label><select id="f-dwellType" ${dis}><option value="">Select</option><option value="single_family" ${f.propertyType==='single_family'?'selected':''}>Single Family Rental</option><option value="duplex" ${f.propertyType==='duplex'?'selected':''}>Duplex</option><option value="apartment_building" ${f.propertyType==='apartment_building'?'selected':''}>Apartment Building</option><option value="commercial_residential" ${f.propertyType==='commercial_residential'?'selected':''}>Commercial Residential</option></select></div><div class="field"><label>Number of Units</label><input id="f-numUnits" type="number" ${dis} min="1" max="100" placeholder="2" value="${f.numUnits||''}"></div></div><div class="frow c3"><div class="field"><label>Year Built</label><input id="f-yearBuilt" type="number" ${dis} placeholder="1990" value="${f.yearBuilt||''}"></div><div class="field"><label>Square Footage</label><input id="f-sqft" type="number" ${dis} placeholder="1800" value="${f.sqft||''}"></div><div class="field"><label>Monthly Rent ($)</label><input id="f-rent" type="number" ${dis} placeholder="1500" value="${f.monthlyRent||''}"></div></div><div class="frow c2"><div class="field"><label>Construction</label><select id="f-constType" ${dis}><option value="">Select</option><option value="frame" ${f.constructionType==='frame'?'selected':''}>Frame</option><option value="masonry" ${f.constructionType==='masonry'?'selected':''}>Masonry</option><option value="mixed" ${f.constructionType==='mixed'?'selected':''}>Mixed</option></select></div><div class="field"><label>Roof Type</label><select id="f-roofType" ${dis}><option value="">Select</option><option value="asphalt_shingle" ${f.roofType==='asphalt_shingle'?'selected':''}>Asphalt Shingle</option><option value="metal" ${f.roofType==='metal'?'selected':''}>Metal</option><option value="tile" ${f.roofType==='tile'?'selected':''}>Tile</option><option value="flat" ${f.roofType==='flat'?'selected':''}>Flat</option></select></div></div></div>`}
+function dwellStep3(f,dis){return`<div class="card"><div class="card-hd"><div class="card-hd-l"><div class="card-icon ci-blue">💰</div><div><div class="card-title">Dwelling Coverage</div></div></div></div><div class="frow c2"><div class="field"><label>Dwelling Coverage ($)</label><input id="f-dwellingCov" type="number" ${dis} placeholder="500000" value="${f.dwellingCoverage||''}"></div><div class="field"><label>Loss of Rental Income</label><select id="f-lossRental" ${dis}>${['6','12','18','24'].map(v=>`<option ${(f.lossOfRental||'12')===v?'selected':''}value="${v}">${v} months</option>`).join('')}</select></div></div><div class="frow c2"><div class="field"><label>Fire Protection Class</label><select id="f-fireProtection" ${dis}>${['a','b','c','d'].map(v=>`<option ${(f.fireProtection||'b')===v?'selected':''}value="${v}">Class ${v.toUpperCase()}</option>`).join('')}</select></div><div class="field"><label>Deductible</label><select id="f-deductible" ${dis}>${['1000','2500','5000','10000'].map(v=>`<option ${(f.deductible||'2500')===v?'selected':''}value="${v}">$${parseInt(v).toLocaleString()}</option>`).join('')}</select></div></div><div class="field mt"><label>Coverage Level</label>${covTabsHtml(f,[{k:'basic',n:'Basic',p:'$780/yr'},{k:'standard',n:'Standard',p:'$1,560/yr'},{k:'premium',n:'Premium',p:'$2,650/yr'}])}</div></div><div class="card"><div class="card-hd"><div class="card-hd-l"><div class="card-icon ci-warn">🔒</div><div><div class="card-title">Risk Flags</div></div></div></div><div class="check-grid"><label class="ci-row"><input type="checkbox" id="f-alarm" ${f.hasAlarm?'checked':''} ${dis}><span>Central Alarm System</span></label><label class="ci-row"><input type="checkbox" id="f-priorLosses" ${f.priorLosses?'checked':''} ${dis}><span>Prior Losses (5 yrs)</span></label></div>${f.priorLosses?'<div class="risk-alert"><span>⚠</span><span>Prior loss history — surcharge may apply.</span></div>':''}</div>`}
+function claimsStep2(f,dis){return`<div class="card"><div class="card-hd"><div class="card-hd-l"><div class="card-icon ci-orange">📋</div><div><div class="card-title">Claim Information</div></div></div></div><div class="frow c2"><div class="field"><label>Claim Type <span class="req">*</span></label><select id="f-claimType" ${dis}><option value="">Select</option><option value="collision" ${f.claimType==='collision'?'selected':''}>Collision</option><option value="comprehensive" ${f.claimType==='comprehensive'?'selected':''}>Comprehensive</option><option value="liability" ${f.claimType==='liability'?'selected':''}>Liability</option><option value="property_damage" ${f.claimType==='property_damage'?'selected':''}>Property Damage</option><option value="bodily_injury" ${f.claimType==='bodily_injury'?'selected':''}>Bodily Injury</option><option value="fire" ${f.claimType==='fire'?'selected':''}>Fire & Smoke</option><option value="theft" ${f.claimType==='theft'?'selected':''}>Theft/Vandalism</option></select><span class="err-msg">Required</span></div><div class="field"><label>Date of Loss <span class="req">*</span></label><input id="f-lossDate" type="date" ${dis} value="${f.lossDate||''}" max="${new Date().toISOString().split('T')[0]}"><span class="err-msg">Required</span></div></div><div class="frow c1"><div class="field"><label>Loss Location</label><input id="f-lossLocation" ${dis} placeholder="Address or intersection" value="${f.lossLocation||''}"></div></div><div class="frow c1"><div class="field"><label>Loss Description</label><textarea id="f-lossDesc" ${dis} placeholder="Describe the incident...">${f.lossDesc||''}</textarea></div></div></div>`}
+function claimsStep3(f,dis){return`<div class="card"><div class="card-hd"><div class="card-hd-l"><div class="card-icon ci-blue">💲</div><div><div class="card-title">Loss Assessment</div></div></div></div><div class="frow c2"><div class="field"><label>Estimated Loss ($)</label><input id="f-estLoss" type="number" ${dis} placeholder="5000" value="${f.estimatedLoss||''}"></div><div class="field"><label>Coverage Type</label><select id="f-covType" ${dis}><option value="basic" ${f.coverageType==='basic'?'selected':''}>Basic</option><option value="standard" ${(f.coverageType||'standard')==='standard'?'selected':''}>Standard</option><option value="premium" ${f.coverageType==='premium'?'selected':''}>Premium</option></select></div></div><div class="frow c1"><div class="field"><label>Adjuster Notes</label><textarea id="f-adjNotes" ${dis} placeholder="Initial assessment...">${f.adjusterNotes||''}</textarea></div></div></div><div class="card"><div class="card-hd"><div class="card-hd-l"><div class="card-icon ci-warn">⚖️</div><div><div class="card-title">Incident Flags</div></div></div></div><div class="check-grid"><label class="ci-row"><input type="checkbox" id="f-injury" ${f.injuryInvolved?'checked':''} ${dis}><span>Bodily Injury Involved</span></label><label class="ci-row"><input type="checkbox" id="f-police" ${f.policeReport?'checked':''} ${dis}><span>Police Report Filed</span></label><label class="ci-row"><input type="checkbox" id="f-witness" ${f.witnessAvailable?'checked':''} ${dis}><span>Witness Available</span></label></div>${f.injuryInvolved?'<div class="risk-alert"><span>⚠</span><span>Bodily injury — legal/medical review may be required.</span></div>':''}</div>`}
+
+function reviewHtml(f){
+  const lobj=LOBS.find(l=>l.id===S.lob)||{name:S.lob};
+  let sects=[];
+  sects.push({t:'Personal',items:[['Full Name',(f.firstName||'—')+' '+(f.lastName||'')],['DOB',f.dob||'—'],['ZIP',f.zip||'—']]});
+  if(S.lob==='auto')sects.push({t:'Driver & Vehicle',items:[['License',f.licenseNum||'—'],['Experience',(f.drivingExp||'—')+' yrs'],['Make/Model',(f.vehicleMake||'—')+' '+(f.vehicleModel||'')],['Year',f.modelYear||'—'],['VIN',f.vin||'—']]},{t:'Coverage',items:[['Usage',cap(f.usage||'—')],['Mileage',(f.mileage||'—')+' mi/yr'],['Level',cap(f.coverage||'—')],['Deductible',fmtMoney(f.deductible)],['Accidents',fmtBool(f.accidents)],['Violations',fmtBool(f.violations)]]});
+  if(S.lob==='property')sects.push({t:'Property',items:[['Type',cap(f.propertyType||'—')],['Built',f.yearBuilt||'—'],['Sqft',f.sqft||'—'],['Bedrooms',f.numBedrooms||'—'],['Construction',cap(f.constructionType||'—')],['Occupancy',cap(f.usage||'—')]]},{t:'Coverage',items:[['Dwelling',fmtMoney(f.dwellingCoverage)],['Personal Prop.',fmtMoney(f.personalPropCoverage)],['Liability',fmtMoney(f.liabilityCoverage)],['Deductible',fmtMoney(f.deductible)],['Pool',fmtBool(f.hasPool)],['Alarm',fmtBool(f.hasAlarm)]]});
+  if(S.lob==='dwelling')sects.push({t:'Property',items:[['Type',cap(f.propertyType||'—')],['Units',f.numUnits||'—'],['Built',f.yearBuilt||'—'],['Sqft',f.sqft||'—'],['Rent/mo',fmtMoney(f.monthlyRent)],['Fire Class',(f.fireProtection||'—').toUpperCase()]]},{t:'Coverage',items:[['Dwelling',fmtMoney(f.dwellingCoverage)],['Loss of Rental',(f.lossOfRental||'—')+' mo'],['Deductible',fmtMoney(f.deductible)],['Level',cap(f.coverage||'—')],['Alarm',fmtBool(f.hasAlarm)],['Prior Losses',fmtBool(f.priorLosses)]]});
+  if(S.lob==='claims')sects.push({t:'Claim',items:[['Type',cap(f.claimType||'—')],['Date of Loss',f.lossDate||'—'],['Location',f.lossLocation||'—'],['Est. Loss',fmtMoney(f.estimatedLoss)],['Coverage',cap(f.coverageType||'—')]]},{t:'Flags',items:[['Police Report',fmtBool(f.policeReport)],['Bodily Injury',fmtBool(f.injuryInvolved)],['Witness',fmtBool(f.witnessAvailable)]]});
+  return`<div class="info-banner">📋 Review all details before confirming. Use Back to edit.</div>
+  <div class="card"><div class="card-hd"><div class="card-hd-l"><div class="card-icon ci-blue">🔍</div><div><div class="card-title">Policy Summary — ${lobj.name}</div><div class="card-sub">ID: ${S.polId||'Not yet created'}</div></div></div><span class="badge ${lobj.tagClass}">${lobj.name.toUpperCase()}</span></div>
+  ${sects.map(s=>`<div class="section-hd">${s.t}</div><div class="rv-grid" style="margin-bottom:14px">${s.items.map(([l,v])=>`<div class="rv-item"><div class="rv-lbl">${l}</div><div class="rv-val">${v}</div></div>`).join('')}</div><div class="sep"></div>`).join('')}</div>
+  ${auditBlock()}`;
+}
+
+function updateModels(){
+  const make=document.getElementById('f-make').value;
+  const sel=document.getElementById('f-model');
+  sel.innerHTML='<option value="">Select Model</option>'+(MODELS[make]||[]).map(m=>`<option>${m}</option>`).join('');
+}
+
+function render(){
+  if(S.view==='login')renderLogin();
+  else if(S.view==='kiosk')renderKiosk();
+  else if(S.view==='dashboard')renderDashboard();
+  else if(S.view==='form')renderFormStep(S.step);
+}
+
+renderLogin();
+</script>
+</body>
+</html>
